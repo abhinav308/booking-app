@@ -14,16 +14,13 @@ function RootLayoutNav() {
   useEffect(() => {
     if (isLoading) return;
 
-    const activeRoute = segments.join('/');
-    const isOnAuthRoute =
-      activeRoute === 'login' ||
-      activeRoute === 'signup' ||
-      activeRoute === 'forgot-password';
+    const inAuthGroup = segments[0] === '(auth)';
+    const inAppGroup = segments[0] === '(app)';
 
-    if (!isAuthenticated && !isOnAuthRoute) {
-      router.replace('/login');
-    } else if (isAuthenticated && isOnAuthRoute) {
-      router.replace('/');
+    if (!isAuthenticated && !inAuthGroup) {
+      router.replace('/(auth)/login');
+    } else if (isAuthenticated && inAuthGroup) {
+      router.replace('/(app)');
     }
   }, [isAuthenticated, isLoading, segments, router]);
 

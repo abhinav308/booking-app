@@ -11,7 +11,7 @@ const BACKGROUND = '#FFFFFF';
 const SURFACE = '#F7F7F7';
 
 export default function LoginScreen() {
-  const { login, isLoading } = useAuth();
+  const { login, loginWithGoogle, isLoading } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -30,6 +30,16 @@ export default function LoginScreen() {
       router.replace('/(app)');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Login failed');
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    setError('');
+    try {
+      await loginWithGoogle();
+      router.replace('/(app)');
+    } catch (err) {
+      Alert.alert('Google Login Error', err instanceof Error ? err.message : 'Google login failed');
     }
   };
 
@@ -130,11 +140,16 @@ export default function LoginScreen() {
             <View style={[styles.divider, { backgroundColor: BORDER_COLOR }]} />
           </View>
 
-          {/* Google Button */}
-          <TouchableOpacity style={[styles.googleButton, { borderColor: BORDER_COLOR }]} disabled={isLoading}>
-            <Text style={styles.googleIcon}>🔍</Text>
-            <Text style={[styles.googleText, { color: TEXT_PRIMARY }]}>Continue with Google</Text>
-          </TouchableOpacity>
+{/* Google Button */}
+           <TouchableOpacity 
+             style={[styles.googleButton, { borderColor: BORDER_COLOR }]} 
+             disabled={isLoading}
+             onPress={handleGoogleLogin}
+           >
+             <Text style={styles.googleIcon}>🔍</Text>
+             <Text style={[styles.googleText, { color: TEXT_PRIMARY }]}>Continue with Google</Text>
+             
+           </TouchableOpacity>
 
           {/* Signup Link */}
           <View style={styles.footer}>

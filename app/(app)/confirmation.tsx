@@ -1,12 +1,12 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, Easing, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, ScrollView, StyleSheet, Text, View, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useAppStore } from '../src/store/useAppStore';
-import { PrimaryButton } from '../src/components/PrimaryButton';
-import { colors, radius, spacing, typography } from '../src/theme/colors';
-import { formatDate } from '../src/utils/format';
+import { useAppStore } from '../../src/store/useAppStore';
+import { PrimaryButton } from '../../src/components/PrimaryButton';
+import { colors, radius, spacing, typography } from '../../src/theme/colors';
+import { formatDate } from '../../src/utils/format';
 
 export default function ConfirmationScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -135,18 +135,25 @@ const styles = StyleSheet.create({
   content: { padding: spacing.lg, alignItems: 'center', gap: spacing.lg, paddingTop: spacing.xxl },
   empty: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: spacing.lg },
 
-  checkCircle: {
-    width: 96,
-    height: 96,
-    borderRadius: 48,
-    backgroundColor: colors.success,
-    alignItems: 'center',
-    justifyContent: 'center',
-    shadowColor: colors.success,
-    shadowOpacity: 0.3,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 8 },
-  },
+   checkCircle: {
+     width: 96,
+     height: 96,
+     borderRadius: 48,
+     backgroundColor: colors.success,
+     alignItems: 'center',
+     justifyContent: 'center',
+     ...Platform.select({
+       web: {
+         boxShadow: `0px 8px 16px ${colors.success}80`, // 0.3 opacity in hex
+       },
+       default: {
+         shadowColor: colors.success,
+         shadowOpacity: 0.3,
+         shadowRadius: 16,
+         shadowOffset: { width: 0, height: 8 },
+       },
+     }),
+   },
   statusTitle: { ...typography.h1, fontSize: 26, textAlign: 'center' },
   statusSubtitle: {
     ...typography.caption,

@@ -13,15 +13,15 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { useAppStore } from '../src/store/useAppStore';
-import { PrimaryButton } from '../src/components/PrimaryButton';
-import { colors, radius, spacing, typography } from '../src/theme/colors';
+import { useAppStore } from '../../src/store/useAppStore';
+import { PrimaryButton } from '../../src/components/PrimaryButton';
+import { colors, radius, spacing, typography } from '../../src/theme/colors';
 import {
   calculateNights,
   formatDate,
   generateBookingId,
-} from '../src/utils/format';
-import { Booking } from '../src/types';
+} from '../../src/utils/format';
+import { Booking } from '../../src/types';
 
 export default function CheckoutScreen() {
   const property = useAppStore((s) => s.activeProperty);

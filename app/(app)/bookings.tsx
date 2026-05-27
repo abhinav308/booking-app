@@ -11,11 +11,11 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { useAppStore } from '../src/store/useAppStore';
-import { PrimaryButton } from '../src/components/PrimaryButton';
-import { colors, radius, spacing, typography } from '../src/theme/colors';
-import { formatDate } from '../src/utils/format';
-import { Booking } from '../src/types';
+import { useAppStore } from '../../src/store/useAppStore';
+import { PrimaryButton } from '../../src/components/PrimaryButton';
+import { colors, radius, spacing, typography } from '../../src/theme/colors';
+import { formatDate } from '../../src/utils/format';
+import { Booking } from '../../src/types';
 
 type Tab = 'upcoming' | 'past';
 

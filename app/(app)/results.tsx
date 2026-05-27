@@ -11,15 +11,15 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
-import { useAppStore } from '../src/store/useAppStore';
-import { PropertyCard } from '../src/components/PropertyCard';
-import { PriceSlider } from '../src/components/PriceSlider';
-import { RatingFilter } from '../src/components/RatingFilter';
-import { PrimaryButton } from '../src/components/PrimaryButton';
-import { AMENITY_LABEL, AmenityIcon } from '../src/components/AmenityIcon';
-import { colors, radius, spacing, typography } from '../src/theme/colors';
-import { Amenity } from '../src/types';
-import { formatDateShort } from '../src/utils/format';
+import { useAppStore } from '../../src/store/useAppStore';
+import { PropertyCard } from '../../src/components/PropertyCard';
+import { PriceSlider } from '../../src/components/PriceSlider';
+import { RatingFilter } from '../../src/components/RatingFilter';
+import { PrimaryButton } from '../../src/components/PrimaryButton';
+import { AMENITY_LABEL, AmenityIcon } from '../../src/components/AmenityIcon';
+import { colors, radius, spacing, typography } from '../../src/theme/colors';
+import { Amenity } from '../../src/types';
+import { formatDateShort } from '../../src/utils/format';
 
 const ALL_AMENITIES: Amenity[] = ['wifi', 'pool', 'kitchen', 'parking', 'ac', 'tv', 'gym', 'breakfast', 'pet', 'beach'];
 

@@ -12,11 +12,11 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useAppStore } from '../../src/store/useAppStore';
-import { PROPERTIES } from '../../src/data/properties';
-import { AMENITY_LABEL, AmenityIcon } from '../../src/components/AmenityIcon';
-import { PrimaryButton } from '../../src/components/PrimaryButton';
-import { colors, radius, spacing, typography } from '../../src/theme/colors';
+import { useAppStore } from '../../../src/store/useAppStore';
+import { PROPERTIES } from '../../../src/data/properties';
+import { AMENITY_LABEL, AmenityIcon } from '../../../src/components/AmenityIcon';
+import { PrimaryButton } from '../../../src/components/PrimaryButton';
+import { colors, radius, spacing, typography } from '../../../src/theme/colors';
 
 const { width } = Dimensions.get('window');
 
